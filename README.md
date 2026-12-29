@@ -1,28 +1,28 @@
 # b1.7.3-rust-reconstruct
 
-A 1:1 reconstruction of the Minecraft Beta 1.7.3 client and server, written in Rust. Game assets are not included, see `assets/README.md`.
+1:1 reconstruction of the Minecraft Beta 1.7.3 client and server in Rust. Archived, work continues in [b1.7.3-rust-rewrite](https://github.com/qad3n/b1.7.3-rust-rewrite).
 
-This is a hobby project and a proof of concept. All credit for Minecraft goes to Mojang and its original authors. Not affiliated with Mojang or Microsoft.
+## Build and run
 
 ```
-cargo build --release
+git clone --recurse-submodules https://github.com/qad3n/b1.7.3-rust-reconstruct.git
+cd b1.7.3-rust-reconstruct
+./run.sh
 ```
+
+`run.sh` starts the client and `run_server.sh` the server. Game assets are not included, see [assets/README.md](assets/README.md).
 
 ## Source layout
 
 ```
 crates/
-  jvm/        Java runtime pieces the game depends on
+  game/       shared by the client and server
+  client/     beta173
+  server/     beta173_server
+  launcher/   beta173_launcher
   common/     NBT, noise, chunk coordinates
-  game/       classes shared by the client and server
-  client/     client classes, beta173 binary
-  server/     server classes, beta173_server binary
-  lwjgl/      LWJGL stand-in: display, OpenGL, input
-  awt/        AWT stand-in
-  launcher/   beta173_launcher binary
-vendor/
-  pudscode/   sound engine (submodule)
-assets/       game assets, loaded at runtime
+  jvm/ lwjgl/ awt/   stand-ins for the Java pieces the game used
+vendor/       pudscode (sound), a submodule
 ```
 
-`run.sh` starts the client through the launcher, and `run_server.sh` starts the server.
+Minecraft belongs to Mojang and Microsoft. This is a hobby project, not affiliated with them.
